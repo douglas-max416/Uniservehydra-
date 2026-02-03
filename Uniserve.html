@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uniserve Services - Your All-in-One Solution</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #0a2e0a 50%, #000000 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #333;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ff00, #00cc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .globe-icon {
+            width: 40px;
+            height: 40px;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 0, 0.5));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #00ff00;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            margin: 3rem 0 2rem 0;
+        }
+
+        .page-title .brand {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ff00, #00cc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-title .subtitle {
+            font-size: 1.8rem;
+            color: #e0e0e0;
+            font-weight: 600;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 100px);
+        }
+
+        .login-box {
+            background: rgba(40, 40, 40, 0.9);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 255, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid #003300;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #00ff00, #00cc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #b0b0b0;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(60, 60, 60, 0.8);
+            border: 1px solid #444;
+            border-radius: 10px;
+            color: #e0e0e0;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, #00ff00, #00cc00);
+            border: none;
+            border-radius: 10px;
+            color: #000000;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            color: #666;
+        }
+
+        /* Home Page */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00ff00, #00cc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: rgba(40, 40, 40, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #003300;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 32px rgba(0, 255, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ff00, #00cc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+        }
+
+        /* Terms & Conditions */
+        .terms-container {
+            background: rgba(40, 40, 40, 0.8);
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border: 1px solid #003300;
+        }
+
+        .terms-container h2 {
+            color: #00ff00;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .terms-container h3 {
+            color: #00cc00;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .terms-container p, .terms-container li {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: #d0d0d0;
+        }
+
+        .terms-container ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Page */
+        .contact-container {
+            background: rgba(40, 40, 40, 0.8);
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border: 1px solid #003300;
+        }
+
+        .contact-container h2 {
+            color: #00ff00;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            background: rgba(60, 60, 60, 0.5);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid #444;
+        }
+
+        .contact-item h3 {
+            color: #00ff00;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: #d0d0d0;
+            font-size: 1.1rem;
+        }
+
+        .contact-item a {
+            color: #00cc00;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Services Page */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .service-card {
+            background: rgba(40, 40, 40, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid #003300;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 32px rgba(0, 255, 0, 0.3);
+            border-color: #00ff00;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: #00ff00;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-top: 1px solid #333;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .login-box {
+                padding: 2rem;
+            }
+
+            .terms-container, .contact-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <svg class="globe-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="globeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00ff00;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00cc00;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="url(#globeGradient)" stroke-width="3"/>
+                    <ellipse cx="50" cy="50" rx="45" ry="20" fill="none" stroke="url(#globeGradient)" stroke-width="2"/>
+                    <ellipse cx="50" cy="50" rx="20" ry="45" fill="none" stroke="url(#globeGradient)" stroke-width="2"/>
+                    <line x1="50" y1="5" x2="50" y2="95" stroke="url(#globeGradient)" stroke-width="2"/>
+                    <line x1="5" y1="50" x2="95" y2="50" stroke="url(#globeGradient)" stroke-width="2"/>
+                </svg>
+                <span>Uniserve</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('services')">Services</a></li>
+                <li><a href="#" onclick="showPage('login')">Login</a></li>
+                <li><a href="#" onclick="showPage('terms')">Terms & Conditions</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <div class="container">
+            <div class="page-title">
+                <div class="brand">UNISERVE</div>
+                <div class="subtitle">Login</div>
+            </div>
+            <div class="login-container">
+                <div class="login-box">
+                    <h2>Welcome Back</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="input-group">
+                            <label for="emailOrPhone">Email or Phone Number</label>
+                            <input type="text" id="emailOrPhone" placeholder="Enter your email or phone" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn">Login</button>
+                        <div class="divider">Don't have an account? <a href="#" style="color: #00ff00;">Sign Up</a></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="container">
+            <div class="page-title">
+                <div class="brand">UNISERVE</div>
+                <div class="subtitle">Home</div>
+            </div>
+            <div class="hero">
+                <h1>Your All-in-One Service Platform</h1>
+                <p>From Property to Gadgets, Land to Everything You Need</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" data-target="500000">0</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Services Available</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Customer Support</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">AI</div>
+                    <div class="stat-label">Instant Support</div>
+                </div>
+            </div>
+
+            <div class="hero">
+                <h2 style="color: #00ff00; margin-bottom: 1rem;">Why Choose Uniserve?</h2>
+                <p>We bring together all the services you need in one convenient platform, backed by cutting-edge AI technology and round-the-clock human support.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page">
+        <div class="container">
+            <div class="page-title">
+                <div class="brand">UNISERVE</div>
+                <div class="subtitle">Our Services</div>
+            </div>
+            
+            <div class="hero">
+                <p style="font-size: 1.2rem; color: #b0b0b0;">Explore our comprehensive range of services designed to meet all your needs</p>
+            </div>
+
+            <!-- Stats on Services Page -->
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" data-target="500000" id="services-users">0</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="50" id="services-count">0</div>
+                    <div class="stat-label">Services Available</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Customer Support</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">AI</div>
+                    <div class="stat-label">Instant Support</div>
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Property Sales & Rentals</h3>
+                    <p>Find your dream home or investment property with our extensive listings and expert guidance.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🌍</div>
+                    <h3>Land Transactions</h3>
+                    <p>Buy, sell, or lease land with confidence through our verified listings and legal support.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Electronics & Gadgets</h3>
+                    <p>Shop the latest technology and gadgets from trusted sellers at competitive prices.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🚗</div>
+                    <h3>Automotive Services</h3>
+                    <p>Buy, sell vehicles, or access maintenance and repair services for your automobile.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Home Services</h3>
+                    <p>Connect with skilled professionals for repairs, renovations, and home improvements.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <h3>Professional Services</h3>
+                    <p>Access legal, financial, consulting, and business services from qualified experts.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎉</div>
+                    <h3>Event Planning</h3>
+                    <p>Make your special occasions memorable with our event planning and coordination services.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💪</div>
+                    <h3>Health & Wellness</h3>
+                    <p>Find fitness trainers, nutritionists, and wellness services to support your healthy lifestyle.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📚</div>
+                    <h3>Education & Training</h3>
+                    <p>Access tutoring, courses, and professional development programs for all ages.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">✈️</div>
+                    <h3>Travel & Tourism</h3>
+                    <p>Plan your perfect getaway with travel packages, bookings, and tour services.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🛍️</div>
+                    <h3>Shopping & Retail</h3>
+                    <p>Discover a wide range of products from fashion to household items in one place.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Creative Services</h3>
+                    <p>Connect with designers, photographers, videographers, and other creative professionals.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3>Construction & Architecture</h3>
+                    <p>Find contractors, architects, and construction services for your building projects.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🌱</div>
+                    <h3>Agricultural Services</h3>
+                    <p>Access farming equipment, agricultural products, and expert farming advice.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🐾</div>
+                    <h3>Pet Services</h3>
+                    <p>Find veterinary care, pet supplies, grooming, and boarding services for your pets.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>IT & Tech Support</h3>
+                    <p>Get technical assistance, software solutions, and IT consulting services.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🍽️</div>
+                    <h3>Food & Catering</h3>
+                    <p>Order meals, hire caterers, or find restaurant services for any occasion.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">👔</div>
+                    <h3>Fashion & Beauty</h3>
+                    <p>Access styling services, beauty treatments, and fashion consulting.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎵</div>
+                    <h3>Entertainment</h3>
+                    <p>Book DJs, musicians, performers, and entertainment services for events.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📦</div>
+                    <h3>Logistics & Delivery</h3>
+                    <p>Arrange shipping, moving, and delivery services for goods of any size.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔒</div>
+                    <h3>Security Services</h3>
+                    <p>Access security systems, guards, and safety solutions for your property.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">♻️</div>
+                    <h3>Environmental Services</h3>
+                    <p>Find waste management, recycling, and eco-friendly solutions.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Utilities & Energy</h3>
+                    <p>Access solar installation, electrical services, and energy solutions.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📸</div>
+                    <h3>Photography & Media</h3>
+                    <p>Professional photography, videography, and media production services.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🧹</div>
+                    <h3>Cleaning Services</h3>
+                    <p>Home, office, and specialized cleaning services for all your needs.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">👨‍🏫</div>
+                    <h3>Consulting & Coaching</h3>
+                    <p>Business, life, career coaching, and consulting services from experts.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Repair & Maintenance</h3>
+                    <p>General repair and maintenance services for appliances and equipment.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🌟</div>
+                    <h3>Personal Services</h3>
+                    <p>Personal assistants, concierge services, and lifestyle management.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Marketing & Advertising</h3>
+                    <p>Digital marketing, branding, and advertising services for businesses.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🏥</div>
+                    <h3>Healthcare Services</h3>
+                    <p>Connect with healthcare providers, medical equipment, and health services.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎓</div>
+                    <h3>Career Services</h3>
+                    <p>Job placement, resume writing, and career development assistance.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💰</div>
+                    <h3>Financial Services</h3>
+                    <p>Insurance, loans, investment advice, and financial planning services.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⚖️</div>
+                    <h3>Legal Services</h3>
+                    <p>Legal consultation, document preparation, and attorney services.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3>Translation Services</h3>
+                    <p>Professional translation and interpretation services in multiple languages.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎪</div>
+                    <h3>Recreation & Sports</h3>
+                    <p>Sports facilities, coaching, equipment rental, and recreational activities.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🛠️</div>
+                    <h3>Handyman Services</h3>
+                    <p>General handyman work for all your small repair and installation needs.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📞</div>
+                    <h3>Telecommunications</h3>
+                    <p>Phone systems, internet services, and communication solutions.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🏭</div>
+                    <h3>Industrial Services</h3>
+                    <p>Industrial equipment, manufacturing support, and B2B solutions.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>Custom Solutions</h3>
+                    <p>Can't find what you need? We offer custom service solutions tailored to you.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3>AI-Powered Matching</h3>
+                    <p>Our AI instantly connects you with the perfect service provider for your needs.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💬</div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer support to assist you whenever you need help.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔐</div>
+                    <h3>Verified Providers</h3>
+                    <p>All service providers are verified and rated by our community for quality assurance.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💳</div>
+                    <h3>Secure Payments</h3>
+                    <p>Safe and secure payment processing with multiple payment options available.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎁</div>
+                    <h3>Special Offers</h3>
+                    <p>Exclusive deals, discounts, and loyalty rewards for our valued users.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Mobile App</h3>
+                    <p>Access all services on-the-go with our user-friendly mobile application.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🌟</div>
+                    <h3>Premium Membership</h3>
+                    <p>Upgrade to premium for priority service, exclusive benefits, and more.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🤝</div>
+                    <h3>Partnership Program</h3>
+                    <p>Join our network as a service provider and grow your business with us.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📈</div>
+                    <h3>Business Analytics</h3>
+                    <p>Track your service usage and get insights to optimize your experience.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Customization</h3>
+                    <p>Personalize your dashboard and preferences for a tailored experience.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Page -->
+    <div id="terms" class="page">
+        <div class="container">
+            <div class="page-title">
+                <div class="brand">UNISERVE</div>
+                <div class="subtitle">Terms & Conditions</div>
+            </div>
+            <div class="terms-container">
+                <h2>Terms and Conditions</h2>
+                <p><strong>Last Updated:</strong> February 3, 2026</p>
+
+                <h3>1. Acceptance of Terms</h3>
+                <p>By accessing and using Uniserve Services ("the Platform"), you accept and agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not use our services.</p>
+
+                <h3>2. Service Description</h3>
+                <p>Uniserve Services is a multi-service platform providing access to various services including but not limited to:</p>
+                <ul>
+                    <li>Property sales, rentals, and leasing</li>
+                    <li>Land and real estate transactions</li>
+                    <li>Electronics and gadgets marketplace</li>
+                    <li>Professional and home services</li>
+                    <li>AI-powered customer support</li>
+                    <li>24/7 customer assistance</li>
+                </ul>
+
+                <h3>3. User Accounts</h3>
+                <p>To access our services, you must create an account using a valid email address or phone number. You are responsible for:</p>
+                <ul>
+                    <li>Maintaining the confidentiality of your account credentials</li>
+                    <li>All activities that occur under your account</li>
+                    <li>Providing accurate and current information</li>
+                    <li>Notifying us immediately of any unauthorized access</li>
+                </ul>
+
+                <h3>4. User Responsibilities</h3>
+                <p>Users agree to:</p>
+                <ul>
+                    <li>Use the platform in compliance with all applicable laws and regulations</li>
+                    <li>Not engage in fraudulent, abusive, or illegal activities</li>
+                    <li>Provide accurate information in all listings and transactions</li>
+                    <li>Respect intellectual property rights of others</li>
+                    <li>Not misuse or attempt to gain unauthorized access to our systems</li>
+                </ul>
+
+                <h3>5. Transactions and Payments</h3>
+                <p>All transactions conducted through the platform are subject to verification. Users acknowledge that:</p>
+                <ul>
+                    <li>Payment processing is handled securely through approved payment gateways</li>
+                    <li>Service fees may apply to certain transactions</li>
+                    <li>Refund policies vary by service type and will be clearly communicated</li>
+                    <li>Users are responsible for any taxes applicable to their transactions</li>
+                </ul>
+
+                <h3>6. Intellectual Property</h3>
+                <p>All content, trademarks, logos, and intellectual property on the Uniserve platform are owned by Uniserve Services or our licensors. Users may not reproduce, distribute, or create derivative works without express written permission.</p>
+
+                <h3>7. Privacy and Data Protection</h3>
+                <p>We are committed to protecting your privacy. Personal information is collected and processed in accordance with our Privacy Policy. By using our services, you consent to such processing and warrant that all data provided is accurate.</p>
+
+                <h3>8. Limitation of Liability</h3>
+                <p>Uniserve Services acts as a platform connecting service providers and users. We:</p>
+                <ul>
+                    <li>Do not guarantee the quality, safety, or legality of services or products listed</li>
+                    <li>Are not responsible for transactions between users and third-party service providers</li>
+                    <li>Shall not be liable for any indirect, incidental, or consequential damages</li>
+                    <li>Limit our liability to the maximum extent permitted by law</li>
+                </ul>
+
+                <h3>9. Dispute Resolution</h3>
+                <p>In case of disputes between users, we encourage amicable resolution. Uniserve may offer mediation services but is not obligated to resolve disputes. Any legal disputes shall be subject to the jurisdiction of applicable local courts.</p>
+
+                <h3>10. Service Modifications</h3>
+                <p>We reserve the right to modify, suspend, or discontinue any aspect of our services at any time without prior notice. We may also update these Terms and Conditions periodically, and continued use constitutes acceptance of modified terms.</p>
+
+                <h3>11. Termination</h3>
+                <p>We reserve the right to terminate or suspend accounts that violate these terms or engage in prohibited activities. Users may also terminate their accounts at any time by contacting customer support.</p>
+
+                <h3>12. AI Support Disclaimer</h3>
+                <p>Our AI support system is designed to provide instant assistance. However, AI-generated responses should not be considered professional advice. For critical matters, please contact our human support team.</p>
+
+                <h3>13. Contact Information</h3>
+                <p>For questions, concerns, or support regarding these Terms and Conditions, please contact us through our official channels listed on the Contact page.</p>
+
+                <h3>14. Governing Law</h3>
+                <p>These Terms and Conditions shall be governed by and construed in accordance with applicable local laws. Any disputes shall be resolved in the appropriate jurisdiction.</p>
+
+                <h3>15. Severability</h3>
+                <p>If any provision of these terms is found to be unenforceable or invalid, that provision shall be limited or eliminated to the minimum extent necessary, and the remaining provisions shall remain in full force and effect.</p>
+
+                <p style="margin-top: 2rem;"><strong>By using Uniserve Services, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="container">
+            <div class="page-title">
+                <div class="brand">UNISERVE</div>
+                <div class="subtitle">Contact Us</div>
+            </div>
+            <div class="contact-container">
+                <p style="text-align: center; color: #b0b0b0; margin-bottom: 2rem;">We're here to help! Reach out to us through any of the following channels:</p>
+                
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <h3>📞 Phone</h3>
+                        <p><a href="tel:0758559294">0758559294</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>✉️ Email</h3>
+                        <p><a href="/cdn-cgi/l/email-protection#31555e44565d5042565d54454271565c50585d1f525e5c"><span class="__cf_email__" data-cfemail="2f4b405a48434e5c48434a5b5c6f48424e4643014c4042">[email&#160;protected]</span></a></p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>💬 WhatsApp</h3>
+                        <p><a href="https://wa.me/258758559284" target="_blank">0758559284</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📷 Instagram</h3>
+                        <p><a href="https://instagram.com/dou.glas_eu" target="_blank">@dou.glas_eu</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>📘 Facebook</h3>
+                        <p><a href="https://facebook.com/UniserveServices" target="_blank">Uniserve Services</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>⏰ Support Hours</h3>
+                        <p>24/7 Available<br>AI Support Instant Response</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem; text-align: center; padding: 2rem; background: rgba(0, 255, 0, 0.1); border-radius: 15px;">
+                    <h3 style="color: #00ff00; margin-bottom: 1rem;">Declaration</h3>
+                    <p style="color: #d0d0d0; line-height: 1.8;">
+                        Uniserve Services is committed to providing exceptional multi-service solutions to all our clients. 
+                        We declare our dedication to transparency, quality service delivery, and customer satisfaction. 
+                        All services provided through our platform are subject to verification and comply with applicable 
+                        regulations. We maintain the highest standards of integrity in all our business operations and 
+                        continuously strive to exceed customer expectations through innovation and excellence.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Uniserve Services. All rights reserved.</p>
+            <p>Your trusted partner for all your service needs</p>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Animate counters if on home or services page
+            if (pageId === 'home' || pageId === 'services') {
+                setTimeout(animateCounters, 100);
+            }
+        }
+
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number[data-target]');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000; // 2 seconds
+                const increment = target / (duration / 16); // 60fps
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        if (target >= 1000) {
+                            counter.textContent = Math.floor(current).toLocaleString() + '+';
+                        } else {
+                            counter.textContent = Math.floor(current) + '+';
+                        }
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        if (target >= 1000) {
+                            counter.textContent = target.toLocaleString() + '+';
+                        } else {
+                            counter.textContent = target + '+';
+                        }
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const emailOrPhone = document.getElementById('emailOrPhone').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation (you would integrate real authentication here)
+            if (emailOrPhone && password) {
+                alert('Login functionality would be integrated with your backend system');
+                showPage('home');            }
+        }
+
+        // Animate counters on initial page load (home page is default)
+        window.addEventListener('load', () => {
+            setTimeout(animateCounters, 500);
+        });
+    </script>
+</body>
+</html>
